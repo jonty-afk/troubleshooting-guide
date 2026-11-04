@@ -1,0 +1,22 @@
+:root { font-family: system-ui, sans-serif; color: #1c2430; background: #f4f6f9; }
+body { margin: 0 auto; max-width: 640px; padding: 1.5rem 1rem 3rem; }
+h1 { margin-bottom: .25rem; }
+header p { margin-top: 0; color: #4a5565; }
+.cards { display: grid; gap: .75rem; }
+button { font: inherit; cursor: pointer; }
+.card { text-align: left; padding: 1rem; border: 1px solid #c9d1dc; border-radius: 8px; background: #fff; display: flex; flex-direction: column; gap: .25rem; }
+.card:hover { border-color: #2563eb; }
+.card span { color: #4a5565; font-size: .9rem; }
+.question { font-size: 1.2rem; background: #fff; padding: 1rem; border-radius: 8px; border: 1px solid #c9d1dc; }
+.row { display: flex; gap: .75rem; margin: 1rem 0; }
+.row button { flex: 1; padding: .8rem; border-radius: 8px; border: 0; color: #fff; font-weight: 600; }
+.yes { background: #15803d; } .no { background: #b91c1c; }
+.result { padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.result.fixed { background: #dcfce7; border: 1px solid #15803d; }
+.result.escalate { background: #fef3c7; border: 1px solid #b45309; }
+.result h3 { margin-top: 0; }
+.secondary { padding: .6rem 1rem; border: 1px solid #2563eb; background: #fff; color: #2563eb; border-radius: 8px; }
+.link { background: none; border: 0; color: #2563eb; text-decoration: underline; padding: .5rem 0; display: block; }
+.trail { color: #4a5565; font-size: .9rem; padding-left: 1.2rem; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+@media (max-width: 480px) { .row { flex-direction: column; } }
