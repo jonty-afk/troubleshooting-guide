@@ -21,3 +21,19 @@ export function step(guide, nodeId, answer) {
   if (!node || !node.q) return nodeId;
   return node[answer];
 }
+
+// Plain-text summary of the steps taken, ready to paste into a ticket.
+// history is [{ nodeId, answer }], endId is the result node that was reached.
+export function ticketNotes(guide, history, endId) {
+  const end = guide.nodes[endId];
+  const steps = history.map((h, i) =>
+    `${i + 1}. ${guide.nodes[h.nodeId].q} ${h.answer === 'yes' ? 'Yes' : 'No'}`);
+  return [
+    `Problem: ${guide.title}`,
+    '',
+    'Checks done:',
+    ...steps,
+    '',
+    `${end.result ? 'Resolution' : 'Escalate'}: ${end.text}`
+  ].join('\n');
+}

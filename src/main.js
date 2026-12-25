@@ -1,5 +1,5 @@
 import { guides } from './guides.js';
-import { step } from './flow.js';
+import { step, ticketNotes } from './flow.js';
 
 const app = document.getElementById('app');
 let guide = null;
@@ -49,6 +49,30 @@ function back() {
   renderStep();
 }
 
+// Notes stay visible and selectable, so they can still be copied by hand
+// if the browser blocks clipboard access.
+function notesSection() {
+  const text = ticketNotes(guide, history, current);
+  const box = el('textarea', { id: 'notes', readonly: '', rows: Math.min(14, history.length + 9) });
+  box.value = text;
+  const status = el('span', { role: 'status' });
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Copied.';
+    } catch {
+      box.focus();
+      box.select();
+      status.textContent = 'Could not copy automatically. The notes are selected, so copy them with the keyboard.';
+    }
+  };
+  return el('section', { class: 'notes' },
+    el('label', { for: 'notes' }, 'Notes for the ticket'),
+    box,
+    el('div', { class: 'copy' },
+      el('button', { class: 'secondary', onclick: copy }, 'Copy notes'), status));
+}
+
 function renderStep() {
   const node = guide.nodes[current];
   const trail = el('ol', { class: 'trail', 'aria-label': 'Steps so far' },
@@ -64,6 +88,7 @@ function renderStep() {
   } else {
     parts.push(el('div', { class: 'result ' + (node.result ? 'fixed' : 'escalate'), tabindex: '-1', id: 'focus' },
       el('h3', {}, node.result ? 'Resolution' : 'Escalate'), el('p', {}, node.text)));
+    parts.push(notesSection());
     parts.push(el('button', { class: 'secondary', onclick: renderHome }, 'Start another guide'));
   }
   parts.push(el('button', { class: 'link', onclick: back }, history.length ? 'Back one step' : 'Back to all guides'));
